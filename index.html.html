@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pump Factory</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/react@17/umd/react.development.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@17/umd/react-dom.development.js" crossorigin></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+</head>
+<body class="bg-white">
+  <div id="root"></div>
+
+  <script type="text/babel">
+
+    const NavLink = ({ children }) => (
+      <a href="#" className="text-sm font-medium text-slate-700 hover:text-slate-900">
+        {children}
+      </a>
+    );
+
+    const Stat = ({ value, label }) => (
+      <div className="text-center">
+        <div className="text-3xl md:text-4xl font-extrabold tracking-tight">{value}</div>
+        <div className="text-slate-600 text-sm mt-1">{label}</div>
+      </div>
+    );
+
+    const Button = ({ children, as = "a", href = "#", onClick, variant = "primary" }) => {
+      const base =
+        "inline-flex items-center justify-center rounded-2xl px-5 py-3 font-semibold transition-all shadow-sm focus:outline-none focus:ring-2 focus:ring-offset-2";
+      const styles = {
+        primary: "bg-emerald-600 text-white hover:bg-emerald-700 focus:ring-emerald-600",
+        ghost: "bg-white text-slate-800 ring-1 ring-slate-200 hover:ring-slate-300",
+      };
+      const Tag = as;
+      return (
+        <Tag href={href} onClick={onClick} className={base + " " + styles[variant]}>
+          {children}
+        </Tag>
+      );
+    };
+
+    const PillLogo = ({ size = 72 }) => (
+      <div className="relative select-none" aria-label="Pump Factory logo" title="Pump Factory" style={{ width: size, height: size }}>
+        <div
+          className="mx-auto rounded-full"
+          style={{ width: size, height: size, background:
+            "conic-gradient(from 180deg at 50% 50%, #10b981 0 180deg, #f1f5f9 180deg)" }}
+        />
+        <div className="absolute inset-0 flex items-center justify-center">
+          <div className="text-2xl">😊</div>
+        </div>
+        <div className="absolute -top-3 -left-3 text-pink-600 text-xl">❤</div>
+        <div className="absolute -top-3 left-1/2 -translate-x-1/2 text-amber-400 text-lg">★</div>
+        <div className="absolute -top-1 -right-2 text-amber-400 text-base">★</div>
+      </div>
+    );
+
+    const Hero = () => (
+      <section className="relative overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-to-br from-emerald-50 via-white to-amber-50" />
+        <div className="relative mx-auto max-w-7xl px-6 py-16 md:py-24">
+          <div className="grid md:grid-cols-2 gap-10 items-center">
+            <div>
+              <div className="flex items-center gap-3">
+                <PillLogo size={64} />
+                <span className="uppercase tracking-widest text-emerald-700 text-xs font-bold">Pump Factory</span>
+              </div>
+              <h1 className="mt-6 text-4xl md:text-6xl font-extrabold tracking-tight text-slate-900">
+                We build smiles by powering <span className="text-emerald-600">Pump Factory</span> dreams
+              </h1>
+              <p className="mt-5 text-slate-700 text-lg leading-relaxed max-w-xl">
+                A fresh, friendly brand inspired by kids’ energy. This starter site mirrors the structure of a
+                classic nonprofit homepage—hero, mission, programs, stories, and ways to get involved—rebranded
+                for <span className="font-semibold">Pump Factory</span>.
+              </p>
+              <div className="mt-8 flex flex-wrap gap-3">
+                <Button href="#donate">Donate</Button>
+                <Button href="#volunteer" variant="ghost">Volunteer</Button>
+              </div>
+              <div className="mt-10 grid grid-cols-3 gap-6 max-w-lg">
+                <Stat value="3,200+" label="Kids reached" />
+                <Stat value="48" label="Active chapters" />
+                <Stat value="92%" label="Funds to programs" />
+              </div>
+            </div>
+            <div className="relative">
+              <div className="aspect-[4/3] w-full rounded-3xl bg-gradient-to-tr from-emerald-200 via-white to-sky-100 ring-1 ring-emerald-100 p-2">
+                <div className="h-full w-full rounded-2xl bg-white grid place-items-center text-6xl">🎈</div>
+              </div>
+              <div className="absolute -bottom-5 -right-5 rotate-2 bg-white rounded-2xl shadow p-4 ring-1 ring-slate-100">
+                <div className="text-xs uppercase text-slate-500">Hashtag</div>
+                <div className="text-lg font-extrabold text-slate-900">#PumpFactoryKids</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    );
+
+    const Footer = () => (
+      <footer className="bg-slate-900 text-slate-200">
+        <div className="mx-auto max-w-7xl px-6 py-14">
+          <div className="font-extrabold text-white">Pump Factory</div>
+          <p className="text-sm text-slate-400">Kid‑first, volunteer‑powered.</p>
+          <div className="mt-12 border-t border-white/10 pt-6 text-xs text-slate-400 flex flex-wrap items-center justify-between gap-4">
+            <span>© {new Date().getFullYear()} Pump Factory. All rights reserved.</span>
+            <span>#PumpFactoryKids</span>
+          </div>
+        </div>
+      </footer>
+    );
+
+    function App() {
+      return (
+        <div className="min-h-screen bg-white">
+          <header className="sticky top-0 z-20 bg-white/80 backdrop-blur border-b border-slate-100">
+            <div className="mx-auto max-w-7xl px-6 h-16 flex items-center justify-between">
+              <div className="flex items-center gap-3">
+                <PillLogo size={32} />
+                <div className="font-extrabold text-slate-900">Pump Factory</div>
+              </div>
+              <nav className="hidden md:flex items-center gap-6">
+                <NavLink>Mission</NavLink>
+                <NavLink>Programs</NavLink>
+                <NavLink>Stories</NavLink>
+                <NavLink>Chapters</NavLink>
+              </nav>
+              <Button href="#donate" variant="primary">Donate</Button>
+            </div>
+          </header>
+          <main>
+            <Hero />
+          </main>
+          <Footer />
+        </div>
+      );
+    }
+
+    ReactDOM.render(<App />, document.getElementById("root"));
+  </script>
+</body>
+</html>
